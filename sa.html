@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OMEGA INTERNATIONAL TRADE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Cairo',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+display:block;
+}
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+right:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(10px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+color:#fff;
+}
+
+.logo span{
+color:#d90429;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#fff;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#ff2d55;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:140px 80px 80px;
+gap:50px;
+text-align:center;
+}
+
+.hero-text{
+max-width:650px;
+}
+
+.hero-text h1{
+font-size:90px;
+line-height:1;
+margin-bottom:20px;
+font-weight:900;
+}
+
+.hero-text h1 span{
+color:#d90429;
+}
+
+.hero-text p{
+font-size:20px;
+line-height:1.9;
+color:#ddd;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+justify-content:center;
+}
+
+.btn{
+padding:16px 34px;
+background:#d90429;
+border-radius:10px;
+text-decoration:none;
+color:#fff;
+font-weight:700;
+transition:.3s;
+display:inline-block;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+background:#ff2d55;
+}
+
+.btn-outline{
+background:transparent;
+border:2px solid #d90429;
+}
+
+.btn-outline:hover{
+background:#d90429;
+}
+
+/* SECTION */
+
+section{
+padding:120px 80px;
+}
+
+.section-title{
+font-size:55px;
+margin-bottom:50px;
+font-weight:900;
+text-align:center;
+}
+
+.section-title span{
+color:#d90429;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.04);
+padding:35px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:#d90429;
+box-shadow:0 10px 40px rgba(217,4,41,.3);
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:25px;
+}
+
+.card p{
+line-height:1.9;
+color:#ccc;
+}
+
+/* PRODUCTS */
+
+.products-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.product{
+background:rgba(255,255,255,.04);
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+border:1px solid rgba(255,255,255,.07);
+}
+
+.product:hover{
+transform:translateY(-8px) scale(1.03);
+border-color:#d90429;
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.product h4{
+font-size:22px;
+}
+
+/* CONTACT */
+
+.contact-box{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,.04);
+padding:50px;
+border-radius:25px;
+text-align:center;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.contact-box h3{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.contact-box p{
+font-size:22px;
+margin-bottom:20px;
+color:#ddd;
+direction:ltr;
+}
+
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+color:#999;
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-text h1{
+font-size:65px;
+}
+
+nav{
+padding:20px;
+}
+
+nav ul{
+gap:18px;
+}
+
+section{
+padding:100px 25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+OMEGA <span>EXPORT</span>
+</div>
+
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#services">خدماتنا</a></li>
+<li><a href="#products">منتجاتنا</a></li>
+<li><a href="#contact">تواصل معنا</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+OMEGA <br>
+<span>INTERNATIONAL</span> <br>
+TRADE
+</h1>
+
+<p>
+تصدير واستيراد من الصين إلى جميع أنحاء العالم
+بأفضل الأسعار وأعلى جودة مع شحن سريع وخدمة احترافية.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#products" class="btn">
+مشاهدة المنتجات
+</a>
+
+<a href="#services" class="btn btn-outline">
+خدماتنا
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title">
+خدماتنا <span>المميزة</span>
+</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>التصدير من الصين</h3>
+<p>
+نوفر لك أفضل المنتجات من المصانع الصينية الموثوقة بأسعار منافسة.
+</p>
+</div>
+
+<div class="card">
+<h3>الشحن الدولي</h3>
+<p>
+شحن بحري وجوي سريع إلى جميع دول العالم مع متابعة كاملة للشحنة.
+</p>
+</div>
+
+<div class="card">
+<h3>فحص الجودة</h3>
+<p>
+نقوم بفحص البضائع قبل الشحن للتأكد من الجودة والمواصفات المطلوبة.
+</p>
+</div>
+
+<div class="card">
+<h3>التخليص الجمركي</h3>
+<p>
+إنهاء جميع الإجراءات الجمركية بسهولة وسرعة.
+</p>
+</div>
+
+<div class="card">
+<h3>تجميع البضائع</h3>
+<p>
+نجمع منتجاتك في مستودعاتنا ثم نشحنها بأقل تكلفة ممكنة.
+</p>
+</div>
+
+<div class="card">
+<h3>خدمة العملاء</h3>
+<p>
+دعم متواصل على مدار الساعة للإجابة عن جميع استفساراتك.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+<h2 class="section-title">
+Products
+</h2>
+
+<div class="products-grid">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200&auto=format&fit=crop">
+<h4>Engine Parts</h4>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1200&auto=format&fit=crop">
+<h4>Pistons</h4>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop">
+<h4>Crankshaft</h4>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop">
+<h4>Auto Accessories</h4>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact-box">
+
+<h3>Contact Us</h3>
+
+<p>
+WhatsApp : +86 153 7298 0414
+</p>
+
+<a href="https://wa.me/8615372980414" target="_blank" class="btn">
+تواصل عبر واتساب
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2025 OMEGA INTERNATIONAL TRADE
+</footer>
+
+<script>
+
+/* =========================
+BACKGROUND 3D
+========================= */
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById('bg'),
+alpha:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+camera.position.z = 5;
+
+const particlesGeometry = new THREE.BufferGeometry();
+
+const particlesCnt = 2500;
+
+const posArray = new Float32Array(particlesCnt * 3);
+
+for(let i=0;i<particlesCnt*3;i++){
+posArray[i]=(Math.random()-0.5)*15;
+}
+
+particlesGeometry.setAttribute(
+'position',
+new THREE.BufferAttribute(posArray,3)
+);
+
+const particlesMaterial = new THREE.PointsMaterial({
+size:0.02,
+color:0xd90429
+});
+
+const particlesMesh = new THREE.Points(
+particlesGeometry,
+particlesMaterial
+);
+
+scene.add(particlesMesh);
+
+function animateBG(){
+
+requestAnimationFrame(animateBG);
+
+particlesMesh.rotation.y += 0.0008;
+particlesMesh.rotation.x += 0.0003;
+
+renderer.render(scene,camera);
+
+}
+
+animateBG();
+
+/* RESPONSIVE */
+
+window.addEventListener('resize',()=>{
+
+camera.aspect = window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>
